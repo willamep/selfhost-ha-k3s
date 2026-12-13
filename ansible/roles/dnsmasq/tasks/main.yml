@@ -1,0 +1,22 @@
+- name: Install dnsmasq without starting it before configuration
+  ansible.builtin.apt:
+    name: dnsmasq
+    state: present
+    cache_valid_time: 3600
+    policy_rc_d: 101
+
+- name: Configure internal DNS records and upstream resolvers
+  ansible.builtin.template:
+    src: internal.conf.j2
+    dest: /etc/dnsmasq.d/internal.conf
+    owner: root
+    group: root
+    mode: "0644"
+    validate: /usr/sbin/dnsmasq --test --conf-file=%s
+  notify: Restart dnsmasq
+
+- name: Enable and start dnsmasq
+  ansible.builtin.systemd_service:
+    name: dnsmasq
+    enabled: true
+    state: started

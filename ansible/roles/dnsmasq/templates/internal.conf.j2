@@ -1,0 +1,12 @@
+# Managed by Ansible
+bind-interfaces
+listen-address={{ dnsmasq_listen_address }}
+no-resolv
+{% for server in dnsmasq_upstream_servers %}
+server={{ server }}
+{% endfor %}
+cache-size={{ dnsmasq_cache_size }}
+
+{% for record in dnsmasq_host_records %}
+host-record={{ record.host }},{{ record.address }}
+{% endfor %}

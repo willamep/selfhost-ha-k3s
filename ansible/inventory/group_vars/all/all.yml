@@ -9,6 +9,11 @@ caddy_routes:
   - host: print.willamep.tech
     upstream: 192.168.3.16
 
+dnsmasq_host_records:
+  - host: "{{ argocd_domain }}"
+    address: 192.168.3.252
+  - host: grafana.willamep.tech
+    address: 192.168.3.252
 
 allow_subnet: "192.168.3.0/24"
 nfs_share:

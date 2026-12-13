@@ -2,3 +2,6 @@
   hosts: edge_proxy
   roles:
     - role: caddy
+      tags: ['caddy']
+    - role: dnsmasq
+      tags: ['dnsmasq']
