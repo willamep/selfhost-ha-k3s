@@ -1,0 +1,7 @@
+{
+  "type": "helm",
+  "repoURL": "quay.io/jetstack/charts",
+  "chart": "cert-manager",
+  "targetRevision": "v1.21.3",
+  "hasManifests": true
+}

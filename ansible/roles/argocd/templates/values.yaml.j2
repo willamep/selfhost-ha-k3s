@@ -12,8 +12,12 @@ server:
   ingress:
     enabled: true
     ingressClassName: traefik
-    annotations: {}
-    hosts:
-      - "{{ argocd_domain }}"
+    annotations:
+      traefik.ingress.kubernetes.io/router.entrypoints: websecure
+      traefik.ingress.kubernetes.io/router.tls: "true"
+      traefik.ingress.kubernetes.io/router.middlewares: argocd-lan-only@kubernetescrd
+      cert-manager.io/cluster-issuer: internal-ca
+      cert-manager.io/private-key-algorithm: ECDSA
+      cert-manager.io/private-key-size: "256"
     path: /
-    tls: []
+    tls: true

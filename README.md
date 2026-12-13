@@ -49,3 +49,22 @@ ansible-playbook ansible/main.yml
 Конвенция: шаблоны без хардкода — все значения в `ansible/group_vars/all/`
 (секреты — ansible-vault в `vault.yml`).
 
+
+### Внутренний CA для cert-manager
+
+Argo CD устанавливает cert-manager и создаёт ClusterIssuer `internal-ca`.
+Ansible создаёт TLS Secret `internal-ca-secret` в namespace `cert-manager`.
+При первой установке и при замене промежуточного CA запусти из корня репозитория
+
+```bash
+./ansible/import-internal-ca.sh ~/ca-chain.crt ~/intermediate.key
+cd ansible
+ansible-playbook playbooks/kubernetes_infrastructure.yml --tags internal_ca
+kubectl wait --for=condition=Ready clusterissuer/internal-ca --timeout=120s
+```
+
+Для импорта нужны OpenSSL и пароль существующего Vault в `ansible/vault-password.txt`.
+Файл `ca-chain.crt` содержит сначала промежуточный сертификат, затем корневой.
+Скрипт проверяет пару и заменяет зашифрованный файл
+`ansible/inventory/group_vars/all/internal_ca.yml`. Его можно хранить в Git.
+Корневой ключ остаётся офлайн. Проверка через kubectl выполняется после синхронизации Argo CD.

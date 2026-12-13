@@ -2,10 +2,6 @@ caddy_email: "{{ vault_caddy_email }}"
 caddy_routes:
   - host: dnd.willamep.tech
     upstream: 192.168.3.252
-  - host: grafana.willamep.tech
-    upstream: 192.168.3.252
-  - host: argocd.willamep.tech
-    upstream: 192.168.3.252
   - host: tic-tac-toe.willamep.tech
     upstream: 192.168.3.252
   - host: cloud.willamep.tech
@@ -55,4 +51,4 @@ localhost_kubeconfig: "~/.kube/config"
 
 argocd_gitops_repo_url: https://github.com/willamep/selfhost-ha-k3s
 argocd_gitops_repo_revision: main
-argocd_domain: "argocd.willamep.tech"
+argocd_domain: "argo.willamep.tech"

@@ -47,3 +47,11 @@
   roles:
     - role: argocd
       tags: ['argocd']
+
+- name: Provision the intermediate CA for cert-manager
+  hosts: localhost
+  gather_facts: false
+  become: false
+  roles:
+    - role: internal_ca
+      tags: ['internal_ca']
